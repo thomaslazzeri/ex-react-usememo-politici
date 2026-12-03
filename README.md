@@ -1,16 +1,30 @@
-# React + Vite
+EX - Lista di Politici
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Milestone 1: Recuperare e visualizzare i dati
+Effettua una chiamata API a
+http://localhost:3333/politicians
 
-Currently, two official plugins are available:
+Salva la risposta in uno stato React (useState).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Mostra i politici in una lista di card, visualizzando almeno le seguenti proprietà:
 
-## React Compiler
+Nome (name)
+Immagine (image)
+Posizione (position)
+Breve biografia (biography)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Obiettivo: Caricare e mostrare i politici in un’interfaccia chiara e leggibile.
 
-## Expanding the ESLint configuration
+📌 Milestone 2: Implementare la ricerca ottimizzata
+Aggiungi un campo di ricerca (<input type="text">) sopra la lista dei politici.
+Permetti all’utente di filtrare i risultati in base a nome o biografia (se il testo cercato è incluso). Suggerimento: Creare un array derivato filtrato, che viene aggiornato solo quando cambia la lista di politici o il valore della ricerca.
+❌ Non usare useEffect per aggiornare l’array filtrato.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Obiettivo: Migliorare le prestazioni evitando ricalcoli inutili quando il valore della ricerca non cambia.
+
+📌 Milestone 3: Ottimizzare il rendering delle card con React.memo
+Attualmente, ogni volta che l’utente digita nella barra di ricerca, tutte le card vengono ri-renderizzate, anche quelle che non sono cambiate.
+Usa React.memo() per evitare il ri-render delle card quando le loro props non cambiano.
+Aggiungi un console.log() dentro il componente Card per verificare che venga renderizzato solo quando necessario.
+
+Obiettivo: Se la lista filtrata cambia, solo le nuove card devono essere renderizzate, mentre le altre rimangono in memoria senza essere ridisegnate.
