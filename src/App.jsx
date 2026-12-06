@@ -1,6 +1,7 @@
 //Milestone 1
 
-/* import { useState, useEffect } from "react";
+/* import './App.css';
+import { useState, useEffect } from "react";
 
 export default function App() {
     const [politicians, setPoliticians] = useState([]);
@@ -35,7 +36,8 @@ export default function App() {
 
 //Milestone 2
 
-/* import { useState, useEffect, useMemo } from "react";
+/* import './App.css';
+import { useState, useEffect, useMemo } from "react";
 
 export default function App() {
     const [politicians, setPoliticians] = useState([]);
@@ -82,7 +84,7 @@ export default function App() {
 }; */
 
 //Milestone 3
-
+import './App.css';
 import { useState, useEffect, useMemo, memo } from "react";
 
 const Card = memo(({ politician }) => {
