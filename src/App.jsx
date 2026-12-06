@@ -35,10 +35,11 @@ export default function App() {
 
 //Milestone 2
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 
 export default function App() {
     const [politicians, setPoliticians] = useState([]);
+    const [search, setSearch] = useState("");
 
     useEffect(() => {
         fetch("http://localhost:3333/politicians")
@@ -50,12 +51,24 @@ export default function App() {
             .catch((err) => console.error("Errore nel fetch:", err));
     }, []);
 
+    const filteredPoliticians = useMemo(() => {
+        return politicians.filter((p) => p.name.toLowerCase().includes(search.toLowerCase()) ||
+            p.biography.toLowerCase().includes(search.toLowerCase())
+        );
+    }, [politicians, search]);
+
     return (
         <main className="container">
+            <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+            />
+
             <h1>Lista di Politici</h1>
 
             <section className="politicians-grid">
-                {politicians.map((politician) => (
+                {filteredPoliticians.map((politician) => (
                     <article key={politician.id} className="card">
                         <img src={politician.image} alt={politician.name} />
                         <h2>{politician.name}</h2>
